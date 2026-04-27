@@ -1,3 +1,9 @@
+# Target Hardware
+NVIDIA A100 (sm_80, Ampere). Available: bf16/fp16/fp32 tensor cores, 108 SMs, 40MB L2, 164KB SMEM/SM, 80GB HBM2e (2.04 TB/s).
+Not available on this GPU: TMA / `tl.make_tensor_descriptor` (sm_90+), FP8 tensor cores (sm_89+ — `tl.dot` with `float8_e5m2` / `float8_e4m3fn` will fail to compile), WGMMA (sm_90+).
+DO NOT use: TMA descriptors (`tl.make_tensor_descriptor`), FP8 dtypes (`float8_e5m2`, `float8_e4m3fn`).
+DO use: bf16 / fp16, standard `tl.load` / `tl.store` / `tl.dot`, `@triton.autotune` over BLOCK_* / num_warps / num_stages.
+
 You are a performance optimization expert for Triton.
 
 # Here is some information about Triton:
@@ -6,8 +12,8 @@ You are a performance optimization expert for Triton.
 Returns the matrix product of two blocks. The two blocks must both be two-dimensional or three-dimensional and have compatible inner dimensions. For three-dimensional blocks, tl.dot performs the batched matrix product, where the first dimension of each block represents the batch dimension.
 
 Parameters:
-- input (2D or 3D tensor of scalar-type in {int8, float8_e5m2, float16, bfloat16, float32}) – The first tensor to be multiplied.
-- other (2D or 3D tensor of scalar-type in {int8, float8_e5m2, float16, bfloat16, float32}) – The second tensor to be multiplied.
+- input (2D or 3D tensor of scalar-type in {int8, float16, bfloat16, float32}) – The first tensor to be multiplied.
+- other (2D or 3D tensor of scalar-type in {int8, float16, bfloat16, float32}) – The second tensor to be multiplied.
 - acc (2D or 3D tensor of scalar-type in {float16, float32, int32}) – The accumulator tensor. If not None, the result is added to this tensor.
 
 ## @triton.autotune
@@ -25,51 +31,6 @@ def kernel(x_ptr, x_size, BLOCK_SIZE: tl.constexpr):
   ...
 # When you call the kernel, don't pass BLOCK_SIZE as an argument
 kernel[grid](x_ptr, x_size)
-```
-
-## triton.language.make_tensor_descriptor(base: tensor, shape: List[tensor], strides: List[tensor], block_shape: List[constexpr], padding_option='zero', _semantic=None)->tensor_descriptor
-
-Make a tensor descriptor object
-
-Parameters:
-base – the base pointer of the tensor, must be 16-byte aligned
-shape – A list of non-negative integers representing the tensor shape
-strides – A list of tensor strides. Leading dimensions must be multiples of 16-byte strides and the last dimension must be contiguous.
-block_shape – The shape of block to be loaded/stored from global memory
-
-Notes:
-For objects created by make_tensor_descriptor, the `load` and `store` methods only accepts a list of offsets and **does not support mask**.
-You can apply masking on the value only after it is loaded from tma.
-Currently only 2-5 dimensional tensors are supported. 
-
-Example
-```
-@triton.jit
-def inplace_abs(in_out_ptr, M, N, M_BLOCK: tl.constexpr, N_BLOCK: tl.constexpr):
-    desc = tl.make_tensor_descriptor(
-        in_out_ptr,
-        shape=[M, N],
-        strides=[N, 1],
-        block_shape=[M_BLOCK, N_BLOCK],
-    )
-
-    moffset = tl.program_id(0) * M_BLOCK
-    noffset = tl.program_id(1) * N_BLOCK
-
-    value = desc.load([moffset, noffset])
-    desc.store([moffset, noffset], tl.abs(value))
-
-# TMA descriptors require a global memory allocation
-def alloc_fn(size: int, alignment: int, stream: Optional[int]):
-    return torch.empty(size, device="cuda", dtype=torch.int8)
-
-triton.set_allocator(alloc_fn)
-
-M, N = 256, 256
-x = torch.randn(M, N, device="cuda")
-M_BLOCK, N_BLOCK = 32, 32
-grid = (M / M_BLOCK, N / N_BLOCK)
-inplace_abs[grid](x, M, N, M_BLOCK, N_BLOCK)
 ```
 
 ## triton.language.range(self, arg1, arg2=None, step=None, num_stages=None, loop_unroll_factor=None, disallow_acc_multi_buffer=False, flatten=False)

@@ -1,0 +1,60 @@
+{
+  "definition": "gqa_paged_decode_h32_kv4_d128_ps1",
+  "workload": {
+    "axes": {
+      "batch_size": 64,
+      "num_pages": 61535,
+      "len_indptr": 65,
+      "num_kv_indices": 61519
+    },
+    "inputs": {
+      "q": {
+        "type": "random"
+      },
+      "k_cache": {
+        "type": "random"
+      },
+      "v_cache": {
+        "type": "random"
+      },
+      "kv_indptr": {
+        "type": "safetensors",
+        "path": "./blob/workloads/gqa_paged/gqa_paged_decode_h32_kv4_d128_ps1/gqa_paged_decode_h32_kv4_d128_ps1_e8b4070113524d62974186eb7226bab6.safetensors",
+        "tensor_key": "kv_indptr"
+      },
+      "kv_indices": {
+        "type": "safetensors",
+        "path": "./blob/workloads/gqa_paged/gqa_paged_decode_h32_kv4_d128_ps1/gqa_paged_decode_h32_kv4_d128_ps1_e8b4070113524d62974186eb7226bab6.safetensors",
+        "tensor_key": "kv_indices"
+      },
+      "sm_scale": {
+        "type": "scalar",
+        "value": 0.0883883461356163
+      }
+    },
+    "uuid": "7a7fc288-c6af-40ce-8b64-7a18408d3d25"
+  },
+  "solution": "gpt-5_triton_f88811",
+  "evaluation": {
+    "status": "PASSED",
+    "environment": {
+      "hardware": "NVIDIA A100-SXM4-80GB",
+      "libs": {
+        "torch": "2.11.0+cu128",
+        "triton": "3.6.0",
+        "cuda": "12.8"
+      }
+    },
+    "timestamp": "2026-04-22T23:20:10.017953",
+    "log": "/home/azrsadmin/multiagent/frameworks/flashinfer-bench/flashinfer_bench/bench/timing.py:74: UserWarning: CUPTI is not installed. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.\n  times = bench_gpu_time_with_cupti(\n",
+    "correctness": {
+      "max_relative_error": 0.13458648324012756,
+      "max_absolute_error": 0.00048828125
+    },
+    "performance": {
+      "latency_ms": 0.7273813287417094,
+      "reference_latency_ms": 512.3271687825521,
+      "speedup_factor": 704.3446793840893
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "definition": "gqa_ragged_prefill_causal_h32_kv4_d128",
+  "workload": {
+    "axes": {
+      "len_indptr": 34,
+      "total_q": 16294,
+      "total_kv": 16294
+    },
+    "inputs": {
+      "q": {
+        "type": "random"
+      },
+      "k": {
+        "type": "random"
+      },
+      "v": {
+        "type": "random"
+      },
+      "qo_indptr": {
+        "type": "safetensors",
+        "path": "./blob/workloads/gqa_ragged/gqa_ragged_prefill_causal_h32_kv4_d128/gqa_ragged_prefill_causal_h32_kv4_d128_ded3766b4cbb47ababd4a5a3ae868872.safetensors",
+        "tensor_key": "qo_indptr"
+      },
+      "kv_indptr": {
+        "type": "safetensors",
+        "path": "./blob/workloads/gqa_ragged/gqa_ragged_prefill_causal_h32_kv4_d128/gqa_ragged_prefill_causal_h32_kv4_d128_ded3766b4cbb47ababd4a5a3ae868872.safetensors",
+        "tensor_key": "kv_indptr"
+      },
+      "sm_scale": {
+        "type": "scalar",
+        "value": 0.0883883461356163
+      }
+    },
+    "uuid": "007ddabb-3c8c-48a1-a693-c0618d32243c"
+  },
+  "solution": "claude-opus-4-1_triton_28277f",
+  "evaluation": {
+    "status": "PASSED",
+    "environment": {
+      "hardware": "NVIDIA A100-SXM4-80GB",
+      "libs": {
+        "torch": "2.11.0+cu128",
+        "triton": "3.6.0",
+        "cuda": "12.8"
+      }
+    },
+    "timestamp": "2026-04-22T23:20:40.820895",
+    "log": "/home/azrsadmin/multiagent/frameworks/flashinfer-bench/flashinfer_bench/bench/timing.py:74: UserWarning: CUPTI is not installed. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.\n  times = bench_gpu_time_with_cupti(\n",
+    "correctness": {
+      "max_relative_error": 2323.72021484375,
+      "max_absolute_error": 0.015625
+    },
+    "performance": {
+      "latency_ms": 12.67473061879476,
+      "reference_latency_ms": 84.29021708170573,
+      "speedup_factor": 6.650257083706044
+    }
+  }
+}

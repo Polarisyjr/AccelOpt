@@ -1,0 +1,40 @@
+{
+  "definition": "rmsnorm_h128",
+  "workload": {
+    "axes": {
+      "batch_size": 520128
+    },
+    "inputs": {
+      "hidden_states": {
+        "type": "random"
+      },
+      "weight": {
+        "type": "random"
+      }
+    },
+    "uuid": "f2872f89-5d8d-403a-9603-5918541cb9e0"
+  },
+  "solution": "gpt-o3_triton_35b90e",
+  "evaluation": {
+    "status": "PASSED",
+    "environment": {
+      "hardware": "NVIDIA A100-SXM4-80GB",
+      "libs": {
+        "torch": "2.11.0+cu128",
+        "triton": "3.6.0",
+        "cuda": "12.8"
+      }
+    },
+    "timestamp": "2026-04-22T23:24:50.974302",
+    "log": "/home/azrsadmin/multiagent/frameworks/flashinfer-bench/flashinfer_bench/bench/timing.py:74: UserWarning: CUPTI is not installed. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.\n  times = bench_gpu_time_with_cupti(\n",
+    "correctness": {
+      "max_relative_error": 0.0078125,
+      "max_absolute_error": 0.03125
+    },
+    "performance": {
+      "latency_ms": 0.4906666725873947,
+      "reference_latency_ms": 1.8095786174138386,
+      "speedup_factor": 3.6879998551186026
+    }
+  }
+}

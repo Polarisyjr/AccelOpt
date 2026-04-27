@@ -1,5 +1,5 @@
 {
-    "url": "http://localhost:31001/v1",
-    "model": "openai/gpt-oss-120b",
+    "url": "http://localhost:8001/v1",
+    "model": "Qwen3-8B",
     "api_key": "None"
 }

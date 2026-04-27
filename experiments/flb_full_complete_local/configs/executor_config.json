@@ -1,5 +1,12 @@
 {
-    "url": "http://localhost:31001/v1",
-    "model": "openai/gpt-oss-120b",
-    "api_key": "None"
+    "executor": {
+        "url": "http://localhost:8002/v1",
+        "model": "Qwen3-Coder-30B",
+        "api_key": "None"
+    },
+    "fixer": {
+        "url": "http://localhost:8002/v1",
+        "model": "Qwen3-Coder-30B",
+        "api_key": "None"
+    }
 }
